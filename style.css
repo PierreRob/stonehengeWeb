@@ -1,0 +1,239 @@
+
+:root {
+    /* Fond principal: Un brun foncé/gris rocheux, moins dur que le noir pur */
+    --bg-color: #1a1814;
+    /* Fond des cartes: Un brun plus chaud et sombre */
+    --card-bg: #2a2620;
+    /* Couleur principale (Vert Forêt/Mousse): Pour les boutons et surtouts */
+    --primary-color: #3a7a44;
+    /* Couleur d'accent (Orange Doré du coucher de soleil): Pour les titres et détails */
+    --accent-color: #f0a500;
+    /* Couleur du texte: Un blanc cassé/crème, plus doux pour les yeux */
+    --text-color: #eae3d2;
+    /* Texte secondaire (Gris chaud) */
+    --text-muted: #a8a095;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    scroll-behavior: smooth; 
+}
+
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+ul { list-style: none; }
+
+/* --- 2. NAVIGATION --- */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(15, 16, 22, 0.95);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo { font-weight: 800; font-size: 1.5rem; color: var(--accent-color); text-transform: uppercase; }
+
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a:hover { color: var(--primary-color); }
+.active-link { color: var(--accent-color) !important; }
+
+/* --- 3. L'accueil --- */
+#hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('couverture/couverture.png');
+    background-size: cover;
+    background-position: center;
+    padding: 0 20px;
+}
+
+#hero h1 { font-size: 4rem; text-transform: uppercase; margin-bottom: 1rem; line-height: 1.1; }
+#hero p { font-size: 1.5rem; color: #ddd; margin-bottom: 2rem; max-width: 600px; }
+
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 5px;
+    font-weight: 600;
+    border: 2px solid var(--primary-color);
+    cursor: pointer;
+}
+.btn:hover { background-color: transparent; color: var(--primary-color); transform: translateY(-3px); }
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+}
+.btn-secondary:hover {
+    background: white;
+    color: var(--bg-color);
+    border-color: white;
+}
+
+/* --- 4. SECTIONS GÉNÉRALES --- */
+section { padding: 80px 10%; }
+h2 { font-size: 2.5rem; margin-bottom: 2rem; text-align: center; color: var(--accent-color); }
+
+/* --- 5. PRÉSENTATION & FEATURES --- */
+.concept-text { text-align: center; max-width: 800px; margin: 0 auto 3rem auto; }
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+.feature-card {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+/* --- 6. ÉQUIPE --- */
+#team { background-color: #1a1814; }
+
+.team-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+.member-card {
+    background: var(--card-bg);
+    width: 250px;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+.member-card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+
+.avatar {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 3px solid var(--primary-color);
+}
+.role { color: var(--accent-color); font-size: 0.9rem; font-weight: bold; margin-bottom: 10px; }
+.desc { font-size: 0.8rem; color: #bbb; }
+
+/* --- 7. TÉLÉCHARGEMENTS --- */
+.download-container {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+.dl-box {
+    background: var(--card-bg);
+    padding: 3rem;
+    border-radius: 10px;
+    text-align: center;
+    width: 300px;
+}
+.dl-box.primary { border: 1px solid var(--primary-color); }
+.dl-box.secondary { border: 1px solid #555; }
+
+.dl-box h3 { margin-bottom: 1rem; }
+.version { margin-bottom: 1.5rem; color: var(--text-muted); }
+
+/* --- 8. RESSOURCES --- */
+.resources-list { max-width: 800px; margin: 0 auto; background: var(--card-bg); padding: 2rem; border-radius: 10px; }
+.resources-list li { border-bottom: 1px solid rgba(255,255,255,0.1); padding: 10px 0; }
+.resources-list li:last-child { border: none; }
+.resources-list a:hover { color: var(--accent-color); padding-left: 10px; }
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    background: #050508;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* --- 9. MOBILE --- */
+@media (max-width: 768px) {
+    #hero h1 { font-size: 2.5rem; }
+    nav { flex-direction: column; gap: 1rem; }
+    .nav-links { gap: 1rem; font-size: 0.9rem; }
+}
+
+.project-details-wrapper {
+    max-width: 800px;
+    margin: 4rem auto 0 auto; /* Marge au-dessus pour séparer des cartes */
+}
+
+details {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: 0.3s;
+    overflow: hidden; /* Important pour les coins arrondis */
+}
+
+details[open] {
+    border-color: var(--primary-color); /* Bordure verte quand ouvert */
+}
+
+summary {
+    padding: 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none; /* Enlève la petite flèche moche par défaut */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--accent-color); /* Texte en Orange Doré */
+}
+
+summary:hover {
+    background-color: rgba(255,255,255,0.05);
+}
+
+/* La petite flèche perso */
+summary .arrow {
+    transition: transform 0.3s;
+}
+
+/* Rotation de la flèche quand c'est ouvert */
+details[open] summary .arrow {
+    transform: rotate(180deg);
+}
+
+
+.details-content {
+    padding: 0 2rem 2rem 2rem;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.details-content h3 {
+    color: var(--text-color); 
+    font-size: 1.2rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
